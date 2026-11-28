@@ -32,6 +32,23 @@ jobs:
           if [ ! -d "android" ]; then
             npx cap add android
           fi
+          python3 - <<'EOF'
+          import re
+          p = "android/app/src/main/res/values/strings.xml"
+          with open(p, "r", encoding="utf-8") as f:
+              s = f.read()
+          s = re.sub(r'<string name="app_name">.*?</string>', '<string name="app_name">Mannat Studio</string>', s)
+          s = re.sub(r'<string name="title_activity_main">.*?</string>', '<string name="title_activity_main">Mannat Studio</string>', s)
+          with open(p, "w", encoding="utf-8") as f:
+              f.write(s)
+          EOF
+          if [ -f "assets/logo.svg" ] || [ -f "assets/logo.png" ]; then
+            npx --yes @capacitor/assets generate --android \
+              --iconBackgroundColor '#0b0f17' \
+              --iconBackgroundColorDark '#0b0f17' \
+              --splashBackgroundColor '#0b0f17' \
+              --splashBackgroundColorDark '#0b0f17'
+          fi
           npx cap sync android
 
       - name: Build Debug APK
