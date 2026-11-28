@@ -1,0 +1,8 @@
+{
+  "appId": "com.mannatstudio.app",
+  "appName": "Mannat Studio",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}
